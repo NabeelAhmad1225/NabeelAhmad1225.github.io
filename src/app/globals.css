@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette: off-white paper, charcoal ink, one muted forest-green accent */
+  --color-paper: #fafaf7;
+  --color-card: #ffffff;
+  --color-ink: #16181d;
+  --color-ink-soft: #3b3f48;
+  --color-muted: #6b6e76;
+  --color-line: #e6e5df;
+  --color-line-strong: #d3d2cb;
+  --color-accent: #2f5a47;
+  --color-accent-hover: #234536;
+  --color-accent-soft: #eef3f0;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Scroll reveal: only hides content when JS is running, so the page
+   is fully readable without JavaScript. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
